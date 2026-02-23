@@ -6,24 +6,37 @@ import { findUserById } from '../helpers/user-db.js';
  */
 export const validateJWT = async (req, res, next) => {
   try {
-    let token =
-      req.header('x-token') ||
-      req.header('authorization') ||
-      req.body?.token ||
-      req.query?.token;
+    const tokenCandidates = [
+      req.header('authorization'),
+      req.header('x-token'),
+      req.body?.token,
+      req.query?.token,
+    ]
+      .filter((value) => typeof value === 'string' && value.trim())
+      .map((value) => value.replace(/^Bearer\s+/i, '').trim());
 
-    if (!token) {
+    if (tokenCandidates.length === 0) {
       return res.status(401).json({
         success: false,
         message: 'No hay token en la petición',
       });
     }
 
-    // Limpiar el token si viene con Bearer
-    token = token.replace(/^Bearer\s+/, '');
+    let decoded = null;
+    let lastError = null;
 
-    // Verificar el token
-    const decoded = await verifyJWT(token);
+    for (const candidate of tokenCandidates) {
+      try {
+        decoded = await verifyJWT(candidate);
+        break;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+
+    if (!decoded) {
+      throw lastError || new Error('Token inválido');
+    }
 
     // Buscar el usuario por ID (decoded.sub es string)
     const user = await findUserById(decoded.sub);
@@ -49,14 +62,14 @@ export const validateJWT = async (req, res, next) => {
 
     next();
   } catch (error) {
-    console.error('Error validating JWT:', error);
-
     let message = 'Error al verificar el token';
 
     if (error.name === 'TokenExpiredError') {
       message = 'Token expirado';
     } else if (error.name === 'JsonWebTokenError') {
       message = 'Token inválido';
+    } else {
+      console.error('Error validating JWT:', error);
     }
 
     return res.status(401).json({

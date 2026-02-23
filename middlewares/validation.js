@@ -90,7 +90,24 @@ export const validateLogin = [
  * Validaciones para verificación de email
  */
 export const validateVerifyEmail = [
-  body('token').notEmpty().withMessage('El token de verificación es requerido'),
+  body('token')
+    .optional()
+    .isString()
+    .withMessage('El token de verificación debe ser texto'),
+
+  body('token').custom((value, { req }) => {
+    const token =
+      value ||
+      req.query?.token ||
+      req.header('x-verification-token') ||
+      req.header('authorization');
+
+    if (!token || typeof token !== 'string' || !token.trim()) {
+      throw new Error('El token de verificación es requerido');
+    }
+
+    return true;
+  }),
 
   handleValidationErrors,
 ];

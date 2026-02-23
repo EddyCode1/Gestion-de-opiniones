@@ -213,14 +213,64 @@ export const loginUserHelper = async (emailOrUsername, password) => {
 
 export const verifyEmailHelper = async (token) => {
   try {
+    let normalizedToken = typeof token === 'string' ? token.trim() : '';
+
+    if (/^https?:\/\//i.test(normalizedToken)) {
+      try {
+        const parsedUrl = new URL(normalizedToken);
+        normalizedToken = parsedUrl.searchParams.get('token') || normalizedToken;
+      } catch {
+        // Si no es URL válida, se mantiene el valor original
+      }
+    }
+
+    normalizedToken = normalizedToken
+      .replace(/^Bearer\s+/i, '')
+      .replace(/^['"]+|['"]+$/g, '')
+      .trim();
+
+    for (let i = 0; i < 2; i += 1) {
+      try {
+        const decoded = decodeURIComponent(normalizedToken);
+        if (decoded === normalizedToken) {
+          break;
+        }
+        normalizedToken = decoded;
+      } catch {
+        break;
+      }
+    }
+
     // Verify simple token format (not JWT anymore, matching .NET)
-    if (!token || typeof token !== 'string' || token.length < 40) {
+    if (
+      !normalizedToken ||
+      typeof normalizedToken !== 'string' ||
+      normalizedToken.length < 40
+    ) {
       throw new Error('Token inválido para verificación de email');
     }
 
     // Find user by verification token (like .NET does)
-    const user = await findUserByEmailVerificationToken(token);
+    let user = await findUserByEmailVerificationToken(normalizedToken);
+
+    if (!user && normalizedToken.includes(' ')) {
+      const tokenWithPlus = normalizedToken.replace(/\s/g, '+');
+      user = await findUserByEmailVerificationToken(tokenWithPlus);
+      if (user) {
+        normalizedToken = tokenWithPlus;
+      }
+    }
+
     if (!user) {
+      const expiredUser = await findUserByEmailVerificationToken(
+        normalizedToken,
+        true
+      );
+
+      if (expiredUser) {
+        throw new Error('Token de verificación expirado');
+      }
+
       throw new Error('Usuario no encontrado o token inválido');
     }
 

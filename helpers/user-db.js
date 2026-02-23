@@ -265,19 +265,27 @@ export const findUserByEmail = async (email) => {
  * @param {string} token - Token de verificación de email
  * @returns {Promise<Object|null>} Usuario encontrado o null
  */
-export const findUserByEmailVerificationToken = async (token) => {
+export const findUserByEmailVerificationToken = async (
+  token,
+  includeExpired = false
+) => {
   try {
+    const emailWhere = {
+      EmailVerificationToken: token,
+    };
+
+    if (!includeExpired) {
+      emailWhere.EmailVerificationTokenExpiry = {
+        [Op.gt]: new Date(), // Token no expirado
+      };
+    }
+
     const user = await User.findOne({
       include: [
         {
           model: UserEmail,
           as: 'UserEmail',
-          where: {
-            EmailVerificationToken: token,
-            EmailVerificationTokenExpiry: {
-              [Op.gt]: new Date(), // Token no expirado
-            },
-          },
+          where: emailWhere,
         },
         {
           model: UserProfile,

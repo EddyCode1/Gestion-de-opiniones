@@ -83,10 +83,19 @@ export const login = asyncHandler(async (req, res) => {
 // Si el token es válido, marca el email como verificado y activa la cuenta
 export const verifyEmail = asyncHandler(async (req, res) => {
   try {
-    const { token } = req.body;
+    const rawToken =
+      req.body?.token ||
+      req.query?.token ||
+      req.header('x-verification-token') ||
+      req.header('authorization');
+
+    const normalizedToken =
+      typeof rawToken === 'string'
+        ? rawToken.replace(/^Bearer\s+/i, '').trim()
+        : '';
     
     // Llamar al helper que valida el token y marca el email como verificado
-    const result = await verifyEmailHelper(token);
+    const result = await verifyEmailHelper(normalizedToken);
 
     res.status(200).json(result);
   } catch (error) {
