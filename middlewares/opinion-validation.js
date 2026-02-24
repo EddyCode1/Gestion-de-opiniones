@@ -1,35 +1,33 @@
 import { body, param, query } from 'express-validator';
 
-// Validadores para crear opinión
 export const validateCreateOpinion = [
   body('title')
     .trim()
     .notEmpty()
-    .withMessage('El título es requerido')
+    .withMessage('Debe indicarse un título')
     .isLength({ max: 150 })
-    .withMessage('El título no puede exceder 150 caracteres'),
+    .withMessage('El título supera el máximo permitido (150 caracteres)'),
   body('category')
     .trim()
     .notEmpty()
-    .withMessage('La categoría es requerida')
+    .withMessage('La categoría es obligatoria')
     .isLength({ max: 50 })
-    .withMessage('La categoría no puede exceder 50 caracteres'),
+    .withMessage('La categoría no puede tener más de 50 caracteres'),
   body('content')
     .trim()
     .notEmpty()
-    .withMessage('El contenido es requerido')
+    .withMessage('El texto de la publicación es obligatorio')
     .isLength({ max: 2000 })
-    .withMessage('El contenido no puede exceder 2000 caracteres'),
+    .withMessage('El contenido excede el límite de 2000 caracteres'),
 ];
 
-// Validadores para actualizar opinión
 export const validateUpdateOpinion = [
-  param('id').isMongoId().withMessage('ID de opinión inválido'),
+  param('id').isMongoId().withMessage('El identificador de la publicación no es válido'),
   body('title')
     .optional()
     .trim()
     .isLength({ min: 1, max: 150 })
-    .withMessage('El título debe tener entre 1 y 150 caracteres'),
+    .withMessage('El título debe contener entre 1 y 150 caracteres'),
   body('category')
     .optional()
     .trim()
@@ -39,31 +37,29 @@ export const validateUpdateOpinion = [
     .optional()
     .trim()
     .isLength({ min: 1, max: 2000 })
-    .withMessage('El contenido debe tener entre 1 y 2000 caracteres'),
+    .withMessage('El contenido debe estar entre 1 y 2000 caracteres'),
 ];
 
-// Validador para obtener opinión por ID
 export const validateOpinionId = [
-  param('id').isMongoId().withMessage('ID de opinión inválido'),
+  param('id').isMongoId().withMessage('El ID enviado no corresponde a una publicación válida'),
 ];
 
-// Validadores para query params
 export const validateOpinionQuery = [
   query('page')
     .optional()
     .isInt({ min: 1 })
-    .withMessage('La página debe ser un número mayor a 0'),
+    .withMessage('La página debe ser un valor mayor que cero'),
   query('limit')
     .optional()
     .isInt({ min: 1, max: 100 })
-    .withMessage('El límite debe estar entre 1 y 100'),
+    .withMessage('El límite debe estar dentro del rango permitido (1 a 100)'),
   query('category')
     .optional()
     .trim()
     .isLength({ max: 50 })
-    .withMessage('Categoría inválida'),
+    .withMessage('La categoría no tiene un formato válido'),
   query('authorId')
     .optional()
     .isString()
-    .withMessage('ID de autor inválido'),
+    .withMessage('El identificador del autor no es válido'),
 ];

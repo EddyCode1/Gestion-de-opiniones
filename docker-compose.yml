@@ -17,8 +17,24 @@ services:
     networks:
       - auth_network
 
+  # Servicio de MongoDB
+  mongodb:
+    image: mongo:7-jammy
+    container_name: auth_service_mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: gestion_opiniones
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - auth_network
+
 volumes:
   postgres_data:
+    driver: local
+  mongodb_data:
     driver: local
 
 networks:

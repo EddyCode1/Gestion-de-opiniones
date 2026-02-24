@@ -19,10 +19,10 @@ export const Role = sequelize.define(
       unique: true,
       field: 'name',
       validate: {
-        notEmpty: { msg: 'El nombre del rol es obligatorio.' },
+        notEmpty: { msg: 'Debe especificar un nombre para el rol.' },
         isIn: {
           args: [ALLOWED_ROLES],
-          msg: 'Rol no permitido. Use ADMIN_ROLE o USER_ROLE.',
+          msg: 'El rol indicado no es válido. Use ADMIN_ROLE o USER_ROLE.',
         },
       },
     },
@@ -95,7 +95,6 @@ export const UserRole = sequelize.define(
   }
 );
 
-// Associations
 User.hasMany(UserRole, { foreignKey: 'user_id', as: 'UserRoles' });
 UserRole.belongsTo(User, { foreignKey: 'user_id', as: 'User' });
 

@@ -1,0 +1,982 @@
+{
+  "info": {
+    "_postman_id": "790c2557-6b7b-4c24-aa42-674cead4bae0",
+    "name": "AuthService",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48445328",
+    "_collection_link": "https://go.postman.co/collection/48445328-790c2557-6b7b-4c24-aa42-674cead4bae0?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Eddy",
+              "type": "text",
+              "uuid": "5a725091-9ebd-48b6-a09c-84e3eaf671bf"
+            },
+            {
+              "key": "surname",
+              "value": "Tucubal",
+              "type": "text",
+              "uuid": "670c222b-a861-42ed-ae2a-53c9eb6861e0"
+            },
+            {
+              "key": "username",
+              "value": "etucubal",
+              "type": "text",
+              "uuid": "368da939-0048-46a7-91a1-b923360d317b"
+            },
+            {
+              "key": "email",
+              "value": "etucubal-2024505@kinal.edu.gt",
+              "type": "text",
+              "uuid": "9741edc5-cc2f-4282-a19f-285adad7dbdd"
+            },
+            {
+              "key": "password",
+              "value": "123456789",
+              "type": "text",
+              "uuid": "9b5ce121-dfd4-44e9-8523-6b7bec012263"
+            },
+            {
+              "key": "phone",
+              "value": "12036980",
+              "type": "text",
+              "uuid": "a515858c-0f51-4a94-bc3c-dacdf68a834d"
+            },
+            {
+              "key": "profilePicture",
+              "type": "file",
+              "uuid": "540fdfdf-9438-4d6c-b0a1-1862164d0f39",
+              "src": "/C:/Users/edy14/OneDrive/Imágenes/ferrari spa2.jpg"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "register"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"emailOrUsername\": \"etucubal-2024505@kinal.edu.gt\",\r\n  \"password\": \"123456789\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify Email",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"token\": \"Fgdmdjpn8iFK5qHbVJcVImtrTc4_U6XZutzo6RoU3QE\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/auth/verify-email",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "verify-email"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Resend Verification",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"usuario@correo.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/auth/resend-verification",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "resend-verification"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Forgot Password",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"usuario@correo.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/auth/forgot-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "forgot-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reset Password",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"token\": \"RESET_TOKEN_AQUI\",\r\n  \"newPassword\": \"NuevaPassword123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/auth/reset-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "reset-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Profile",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiMjNhNjQ0MTgtMTg4NC00ZDllLTllNjgtMzA5ZTAxOTFjOWE0IiwiaWF0IjoxNzcxOTExNzI1LCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTEzNTI1LCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.xdXaWm4DaUmYbPEvJWHbrdqm_yD9JkgqzQpPVIOJ3iY",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfZ2lQSk5QeHRUaUN1IiwianRpIjoiNDk2NzNmMzAtNjcxYi00MjZhLWEyMWMtZWU1ZDMxYWRhNjc2IiwiaWF0IjoxNzcxMzg4NTMxLCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxMzkwMzMxLCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.eTt0Cscu89c6m8G6AId8eR8dE4xod8-lJXU93Xv-Vd4",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/users/profile/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "users",
+            "profile",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfWDVXY3cxSnI3MXRoIiwianRpIjoiYTRlNzcwM2QtYWUwNy00ZmRjLWEzZWMtOGI3MTQyY2JkNTM5IiwiaWF0IjoxNzcxMzkwMjg4LCJyb2xlIjoiQURNSU5fUk9MRSIsImV4cCI6MTc3MTM5MjA4OCwiYXVkIjoiQXV0aFNlcnZpY2UiLCJpc3MiOiJBdXRoU2VydmljZSJ9.67fSsfKR-JnYxHJzqpyeVO7Rekcw5MGIJMxzN0eWG0E",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Juan\",\r\n  \"surname\": \"Perez\",\r\n  \"phone\": \"12345678\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/users/profile/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "users",
+            "profile",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get User Roles",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiYTZhYjRhNTEtYWI1My00MjdmLTlkZGYtOTFlOWM4YWVlMDYxIiwiaWF0IjoxNzcxOTAyNTA3LCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTA0MzA3LCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.pdRwaquQGRV6i45po3JfXjwZqouvsGf7aeGxh6oamws",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/users/usr_TwcM1JfRHWtB/roles",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "users",
+            "usr_TwcM1JfRHWtB",
+            "roles"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Users By Role",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfWDVXY3cxSnI3MXRoIiwianRpIjoiYTRlNzcwM2QtYWUwNy00ZmRjLWEzZWMtOGI3MTQyY2JkNTM5IiwiaWF0IjoxNzcxMzkwMjg4LCJyb2xlIjoiQURNSU5fUk9MRSIsImV4cCI6MTc3MTM5MjA4OCwiYXVkIjoiQXV0aFNlcnZpY2UiLCJpc3MiOiJBdXRoU2VydmljZSJ9.67fSsfKR-JnYxHJzqpyeVO7Rekcw5MGIJMxzN0eWG0E",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/users/by-role/USER_ROLE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "users",
+            "by-role",
+            "USER_ROLE"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Publicacion",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiOGIyNzU2NDQtNDQ5Yi00NTM2LTgwODYtYjU1YjE2YTRmODM3IiwiaWF0IjoxNzcxOTE2NjMxLCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTE4NDMxLCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.CrPUX1sLhypIQWvczRtbbkHxUpQ5ph_cotvHpQhXlTc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"El arte de saber hablar\",\r\n  \"category\": \"Lectura\",\r\n  \"content\": \"Saber hablar establece dominio y poder...\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/opinions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "opinions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Comentario",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiMjNhNjQ0MTgtMTg4NC00ZDllLTllNjgtMzA5ZTAxOTFjOWE0IiwiaWF0IjoxNzcxOTExNzI1LCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTEzNTI1LCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.xdXaWm4DaUmYbPEvJWHbrdqm_yD9JkgqzQpPVIOJ3iY",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"publicacionId\": \"699d3de0ef133e1e2516aba5\",\r\n  \"content\": \"Hablar es un don que no todos tienen...\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/comments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "comments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Publicacion",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiOGIyNzU2NDQtNDQ5Yi00NTM2LTgwODYtYjU1YjE2YTRmODM3IiwiaWF0IjoxNzcxOTE2NjMxLCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTE4NDMxLCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.CrPUX1sLhypIQWvczRtbbkHxUpQ5ph_cotvHpQhXlTc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3005/api/v1/opinions?page=1&limit=10",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "opinions"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Publicacion por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3005/api/v1/opinions/699d3de0ef133e1e2516aba5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "opinions",
+            "699d3de0ef133e1e2516aba5"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar Publicacion",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiNDM0OTE3ZmMtNjA0OS00ZmRhLTlkZDYtOGI2NzI1MTljYWQ4IiwiaWF0IjoxNzcxOTEzNjI0LCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTE1NDI0LCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.nnPctlUNeTHHdb_yFPJ2E4foIFafjV-_840M8kLS28U",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Titulo actualizado\",\r\n  \"category\": \"Nueva categoria\",\r\n  \"content\": \"Contenido actualizado...\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/opinions/699d3de0ef133e1e2516aba5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "opinions",
+            "699d3de0ef133e1e2516aba5"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Publicacion",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiYTZhYjRhNTEtYWI1My00MjdmLTlkZGYtOTFlOWM4YWVlMDYxIiwiaWF0IjoxNzcxOTAyNTA3LCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTA0MzA3LCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.pdRwaquQGRV6i45po3JfXjwZqouvsGf7aeGxh6oamws",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/opinions/699d17cc81c1866b49e4fa05",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "opinions",
+            "699d17cc81c1866b49e4fa05"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Comentarios de una Opinion",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiMjNhNjQ0MTgtMTg4NC00ZDllLTllNjgtMzA5ZTAxOTFjOWE0IiwiaWF0IjoxNzcxOTExNzI1LCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTEzNTI1LCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.xdXaWm4DaUmYbPEvJWHbrdqm_yD9JkgqzQpPVIOJ3iY",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/comments/publicacion/699d3de0ef133e1e2516aba5?page=1&limit=20",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "comments",
+            "publicacion",
+            "699d3de0ef133e1e2516aba5"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Comentario por ID",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfZ2lQSk5QeHRUaUN1IiwianRpIjoiMGVmMzZiZDAtOGNlMy00OGVmLTgwYTgtOTAxZTgzYWRlZmU2IiwiaWF0IjoxNzcxMzkxNzYwLCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxMzkzNTYwLCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiYTZhYjRhNTEtYWI1My00MjdmLTlkZGYtOTFlOWM4YWVlMDYxIiwiaWF0IjoxNzcxOTAyNTA3LCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTA0MzA3LCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.pdRwaquQGRV6i45po3JfXjwZqouvsGf7aeGxh6oamws",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/comments/699d182d81c1866b49e4fa08",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "comments",
+            "699d182d81c1866b49e4fa08"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar Comentario",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiNDM0OTE3ZmMtNjA0OS00ZmRhLTlkZDYtOGI2NzI1MTljYWQ4IiwiaWF0IjoxNzcxOTEzNjI0LCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTE1NDI0LCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.nnPctlUNeTHHdb_yFPJ2E4foIFafjV-_840M8kLS28U",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"content\": \"New comment...\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/comments/699d3f30ef133e1e2516aba8",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "comments",
+            "699d3f30ef133e1e2516aba8"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Comentario",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiYTZhYjRhNTEtYWI1My00MjdmLTlkZGYtOTFlOWM4YWVlMDYxIiwiaWF0IjoxNzcxOTAyNTA3LCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTA0MzA3LCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.pdRwaquQGRV6i45po3JfXjwZqouvsGf7aeGxh6oamws",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"content\": \"Comentario actualizado...\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/comments/699d182d81c1866b49e4fa08",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "comments",
+            "699d182d81c1866b49e4fa08"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Dar like",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiOGIyNzU2NDQtNDQ5Yi00NTM2LTgwODYtYjU1YjE2YTRmODM3IiwiaWF0IjoxNzcxOTE2NjMxLCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTE4NDMxLCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.CrPUX1sLhypIQWvczRtbbkHxUpQ5ph_cotvHpQhXlTc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/likes/699d4db12b4f290d33a188d6",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "likes",
+            "699d4db12b4f290d33a188d6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Like",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiOGIyNzU2NDQtNDQ5Yi00NTM2LTgwODYtYjU1YjE2YTRmODM3IiwiaWF0IjoxNzcxOTE2NjMxLCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTE4NDMxLCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.CrPUX1sLhypIQWvczRtbbkHxUpQ5ph_cotvHpQhXlTc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3005/api/v1/likes/699d4db12b4f290d33a188d6",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "likes",
+            "699d4db12b4f290d33a188d6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Mostrar like",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3005/api/v1/likes/699d4db12b4f290d33a188d6",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "likes",
+            "699d4db12b4f290d33a188d6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Hacer Reporte",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiOGIyNzU2NDQtNDQ5Yi00NTM2LTgwODYtYjU1YjE2YTRmODM3IiwiaWF0IjoxNzcxOTE2NjMxLCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTE4NDMxLCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.CrPUX1sLhypIQWvczRtbbkHxUpQ5ph_cotvHpQhXlTc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"tipo\": \"PUBLICACION\",\r\n  \"objetivoId\": \"699d4db12b4f290d33a188d6\",\r\n  \"motivo\": \"Contenido inapropiado u ofensivo\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3005/api/v1/reports",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "reports"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Mostrar reportes",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfVHdjTTFKZlJIV3RCIiwianRpIjoiOGIyNzU2NDQtNDQ5Yi00NTM2LTgwODYtYjU1YjE2YTRmODM3IiwiaWF0IjoxNzcxOTE2NjMxLCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzcxOTE4NDMxLCJhdWQiOiJBdXRoU2VydmljZSIsImlzcyI6IkF1dGhTZXJ2aWNlIn0.CrPUX1sLhypIQWvczRtbbkHxUpQ5ph_cotvHpQhXlTc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3005/api/v1/reports",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "api",
+            "v1",
+            "reports"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

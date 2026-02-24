@@ -9,56 +9,50 @@ import {
 import { ALLOWED_ROLES, ADMIN_ROLE } from '../../helpers/role-constants.js';
 import { buildUserResponse } from '../../utils/user-helpers.js';
 import { sequelize } from '../../configs/db.js';
-import { updateUserProfileHelper, getUserProfileHelper } from '../../helpers/profile-operations.js';
+import {
+  updateUserProfileHelper,
+  getUserProfileHelper,
+} from '../../helpers/profile-operations.js';
 
-// Función auxiliar para verificar si el usuario autenticado tiene rol de administrador
-// Retorna true si es admin, false si no
 const ensureAdmin = async (req) => {
   const currentUserId = req.userId;
   if (!currentUserId) return false;
-  
-  // Obtener los roles del usuario desde la relación o desde la base de datos
+
   const roles =
     req.user?.UserRoles?.map((ur) => ur.Role?.Name).filter(Boolean) ??
     (await getUserRoleNames(currentUserId));
-  
+
   return roles.includes(ADMIN_ROLE);
 };
 
-// Controlador para actualizar el rol de un usuario
-// Solo administradores pueden ejecutar esta acción
-// Recibe el userId en params y el nuevo rol en el body
 export const updateUserRole = [
-  validateJWT, // Middleware para validar que el usuario esté autenticado
+  validateJWT,
   asyncHandler(async (req, res) => {
-    // Verificar que el usuario autenticado es administrador
     if (!(await ensureAdmin(req))) {
-      return res.status(403).json({ success: false, message: 'Forbidden' });
+      return res
+        .status(403)
+        .json({ success: false, message: 'Access denied for this action' });
     }
 
     const { userId } = req.params;
     const { roleName } = req.body || {};
 
-    // Normalizar el nombre del rol a mayúsculas
     const normalized = (roleName || '').trim().toUpperCase();
-    
-    // Validar que el rol sea uno de los permitidos
+
     if (!ALLOWED_ROLES.includes(normalized)) {
       return res.status(400).json({
         success: false,
-        message: 'Role not allowed. Use ADMIN_ROLE or USER_ROLE',
+        message: 'Invalid role provided',
       });
     }
 
-    // Verificar que el usuario objetivo existe
     const user = await findUserById(userId);
     if (!user) {
       return res
         .status(404)
-        .json({ success: false, message: 'User not found' });
+        .json({ success: false, message: 'Target user does not exist' });
     }
 
-    // Actualizar el rol del usuario
     const { updatedUser } = await setUserSingleRole(
       user,
       normalized,
@@ -69,116 +63,98 @@ export const updateUserRole = [
   }),
 ];
 
-// Controlador para obtener los roles de un usuario específico
-// Requiere autenticación JWT
-// Retorna un array con los nombres de los roles del usuario
 export const getUserRoles = [
-  validateJWT, // Middleware para validar que el usuario esté autenticado
+  validateJWT,
   asyncHandler(async (req, res) => {
     const { userId } = req.params;
-    
-    // Obtener la lista de roles del usuario desde la base de datos
+
     const roles = await getUserRoleNames(userId);
-    
+
     return res.status(200).json(roles);
   }),
 ];
 
-// Controlador para obtener todos los usuarios que tienen un rol específico
-// Solo administradores pueden ejecutar esta acción
-// Retorna una lista de usuarios con el rol especificado
 export const getUsersByRole = [
-  validateJWT, // Middleware para validar que el usuario esté autenticado
+  validateJWT,
   asyncHandler(async (req, res) => {
-    // Verificar que el usuario autenticado es administrador
     if (!(await ensureAdmin(req))) {
-      return res.status(403).json({ success: false, message: 'Forbidden' });
+      return res
+        .status(403)
+        .json({ success: false, message: 'You are not authorized' });
     }
 
     const { roleName } = req.params;
-    
-    // Normalizar el nombre del rol a mayúsculas
+
     const normalized = (roleName || '').trim().toUpperCase();
-    
-    // Validar que el rol sea uno de los permitidos
+
     if (!ALLOWED_ROLES.includes(normalized)) {
       return res.status(400).json({
         success: false,
-        message: 'Role not allowed. Use ADMIN_ROLE or USER_ROLE',
+        message: 'Role value is not permitted',
       });
     }
 
-    // Obtener los usuarios con el rol especificado
     const users = await repoGetUsersByRole(normalized);
-    
-    // Formatear la respuesta de los usuarios
+
     const payload = users.map(buildUserResponse);
-    
+
     return res.status(200).json(payload);
   }),
 ];
 
-// Controlador para obtener el perfil del usuario actual autenticado
-// El usuario solo puede acceder a su propio perfil
-// Retorna los datos completos del perfil del usuario autenticado
 export const getProfile = [
-  validateJWT, // Middleware para validar que el usuario esté autenticado
+  validateJWT,
   asyncHandler(async (req, res) => {
     try {
-      // El userId viene del middleware validateJWT que decodifica el JWT
       const userId = req.userId;
-      
-      // Obtener los datos del perfil del usuario desde la base de datos
+
       const userProfile = await getUserProfileHelper(userId);
-      
+
       return res.status(200).json({
         success: true,
-        message: 'Perfil obtenido exitosamente',
+        message: 'User information retrieved',
         data: userProfile,
       });
     } catch (error) {
-      console.error('Error obteniendo perfil:', error);
+      console.error('Profile retrieval failed:', error);
       return res.status(error.status || 500).json({
         success: false,
-        message: error.message || 'Error al obtener perfil',
+        message: error.message || 'Unable to load profile data',
       });
     }
   }),
 ];
 
-// Controlador para actualizar el perfil del usuario actual autenticado
-// El usuario puede actualizar su nombre, apellido, nombre de usuario y contraseña
-// Para cambiar contraseña, debe proporcionar la contraseña actual
 export const updateProfile = [
-  validateJWT, // Middleware para validar que el usuario esté autenticado
+  validateJWT,
   asyncHandler(async (req, res) => {
     try {
-      // El userId viene del middleware validateJWT que decodifica el JWT
       const userId = req.userId;
       const updateData = req.body;
 
-      // Llamar al helper que actualiza el perfil con validaciones
-      const updatedProfile = await updateUserProfileHelper(userId, updateData);
-      
+      const updatedProfile = await updateUserProfileHelper(
+        userId,
+        updateData
+      );
+
       return res.status(200).json({
         success: true,
-        message: 'Perfil actualizado exitosamente',
+        message: 'User data updated successfully',
         data: updatedProfile,
       });
     } catch (error) {
-      console.error('Error actualizando perfil:', error);
-      
-      // Asignar código de estado apropiado según el tipo de error
+      console.error('Profile update failed:', error);
+
       let statusCode = 400;
       if (error.message.includes('no encontrado')) {
-        statusCode = 404; // Usuario no encontrado
+        statusCode = 404;
       } else if (error.message.includes('ya está en uso')) {
-        statusCode = 409; // Nombre de usuario ya existe
+        statusCode = 409;
       }
 
       return res.status(statusCode).json({
         success: false,
-        message: error.message || 'Error al actualizar perfil',
+        message: error.message || 'Could not update profile data',
       });
     }
   }),

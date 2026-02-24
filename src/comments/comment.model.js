@@ -4,21 +4,21 @@ import mongoose from 'mongoose';
 
 const commentSchema = mongoose.Schema(
   {
-    opinionId: {
+    publicacionId: {
       type: mongoose.Schema.Types.ObjectId,
-      required: [true, 'El ID de la opinión es requerido'],
-      ref: 'Opinion',
+      required: [true, 'El identificador de la publicación es obligatorio'],
+      ref: 'Publicacion',
       index: true,
     },
     content: {
       type: String,
-      required: [true, 'El contenido es requerido'],
+      required: [true, 'El texto del comentario es obligatorio'],
       trim: true,
-      maxLength: [500, 'El comentario no puede exceder 500 caracteres'],
+      maxLength: [500, 'El comentario no puede superar los 500 caracteres'],
     },
     authorId: {
       type: String,
-      required: [true, 'El ID del autor es requerido'],
+      required: [true, 'El identificador del autor es obligatorio'],
       index: true,
     },
     authorName: {
@@ -37,8 +37,7 @@ const commentSchema = mongoose.Schema(
   }
 );
 
-// Indices compuestos para optimizar queries
-commentSchema.index({ opinionId: 1, isActive: 1, createdAt: -1 });
+commentSchema.index({ publicacionId: 1, isActive: 1, createdAt: -1 });
 commentSchema.index({ authorId: 1, isActive: 1 });
 
 export default mongoose.model('Comment', commentSchema);

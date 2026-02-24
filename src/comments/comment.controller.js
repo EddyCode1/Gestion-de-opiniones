@@ -1,23 +1,21 @@
 import Comment from './comment.model.js';
-import Opinion from '../opinions/opinion.model.js';
+import Publicacion from '../publicaciones/publicaciones.model.js';
 
-// Crear comentario
 export const createComment = async (req, res) => {
   try {
-    const { opinionId, content } = req.body;
+    const { publicacionId, content } = req.body;
     const { userId, user } = req;
 
-    // Verificar que la opinión existe
-    const opinion = await Opinion.findById(opinionId);
-    if (!opinion || !opinion.isActive) {
+    const publicacion = await Publicacion.findById(publicacionId);
+    if (!publicacion || !publicacion.isActive) {
       return res.status(404).json({
         success: false,
-        message: 'Opinión no encontrada',
+        message: 'La publicación indicada no existe o está inactiva',
       });
     }
 
     const comment = new Comment({
-      opinionId,
+      publicacionId,
       content,
       authorId: userId,
       authorName: `${user.Name} ${user.Surname}`,
@@ -27,34 +25,32 @@ export const createComment = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Comentario creado exitosamente',
+      message: 'El comentario fue registrado correctamente',
       data: comment,
     });
   } catch (error) {
     res.status(400).json({
       success: false,
-      message: 'Error al crear comentario',
+      message: 'No se pudo registrar el comentario',
       error: error.message,
     });
   }
 };
 
-// Obtener comentarios de una opinión
-export const getCommentsByOpinion = async (req, res) => {
+export const getCommentsByPublicacion = async (req, res) => {
   try {
-    const { opinionId } = req.params;
+    const { publicacionId } = req.params;
     const { page = 1, limit = 20 } = req.query;
 
-    // Verificar que la opinión existe
-    const opinion = await Opinion.findById(opinionId);
-    if (!opinion) {
+    const publicacion = await Publicacion.findById(publicacionId);
+    if (!publicacion) {
       return res.status(404).json({
         success: false,
-        message: 'Opinión no encontrada',
+        message: 'La publicación solicitada no fue encontrada',
       });
     }
 
-    const filter = { opinionId, isActive: true };
+    const filter = { publicacionId, isActive: true };
 
     const comments = await Comment.find(filter)
       .limit(limit * 1)
@@ -76,13 +72,12 @@ export const getCommentsByOpinion = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error al obtener comentarios',
+      message: 'Ocurrió un problema al obtener los comentarios',
       error: error.message,
     });
   }
 };
 
-// Obtener comentario por ID
 export const getCommentById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -92,7 +87,7 @@ export const getCommentById = async (req, res) => {
     if (!comment) {
       return res.status(404).json({
         success: false,
-        message: 'Comentario no encontrado',
+        message: 'No se localizó el comentario solicitado',
       });
     }
 
@@ -103,13 +98,12 @@ export const getCommentById = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error al obtener comentario',
+      message: 'No fue posible obtener el comentario',
       error: error.message,
     });
   }
 };
 
-// Actualizar comentario (solo el autor)
 export const updateComment = async (req, res) => {
   try {
     const { id } = req.params;
@@ -121,15 +115,14 @@ export const updateComment = async (req, res) => {
     if (!comment) {
       return res.status(404).json({
         success: false,
-        message: 'Comentario no encontrado',
+        message: 'El comentario no existe',
       });
     }
 
-    // Verificar que el usuario sea el autor
     if (comment.authorId !== userId) {
       return res.status(403).json({
         success: false,
-        message: 'No tienes permiso para editar este comentario',
+        message: 'No tienes autorización para modificar este comentario',
       });
     }
 
@@ -141,19 +134,18 @@ export const updateComment = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Comentario actualizado exitosamente',
+      message: 'El comentario fue actualizado correctamente',
       data: comment,
     });
   } catch (error) {
     res.status(400).json({
       success: false,
-      message: 'Error al actualizar comentario',
+      message: 'No se pudo actualizar el comentario',
       error: error.message,
     });
   }
 };
 
-// Eliminar comentario (solo el autor) - soft delete
 export const deleteComment = async (req, res) => {
   try {
     const { id } = req.params;
@@ -164,30 +156,28 @@ export const deleteComment = async (req, res) => {
     if (!comment) {
       return res.status(404).json({
         success: false,
-        message: 'Comentario no encontrado',
+        message: 'El comentario no existe',
       });
     }
 
-    // Verificar que el usuario sea el autor
     if (comment.authorId !== userId) {
       return res.status(403).json({
         success: false,
-        message: 'No tienes permiso para eliminar este comentario',
+        message: 'No tienes autorización para eliminar este comentario',
       });
     }
 
-    // Soft delete
     comment.isActive = false;
     await comment.save();
 
     res.status(200).json({
       success: true,
-      message: 'Comentario eliminado exitosamente',
+      message: 'El comentario fue removido correctamente',
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error al eliminar comentario',
+      message: 'No se pudo eliminar el comentario',
       error: error.message,
     });
   }

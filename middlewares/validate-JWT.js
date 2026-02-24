@@ -1,9 +1,6 @@
 import { verifyJWT } from '../helpers/generate-jwt.js';
 import { findUserById } from '../helpers/user-db.js';
 
-/**
- * Middleware para validar JWT
- */
 export const validateJWT = async (req, res, next) => {
   try {
     let token =
@@ -15,48 +12,43 @@ export const validateJWT = async (req, res, next) => {
     if (!token) {
       return res.status(401).json({
         success: false,
-        message: 'No hay token en la petición',
+        message: 'No se encontró un token en la solicitud',
       });
     }
 
-    // Limpiar el token si viene con Bearer
     token = token.replace(/^Bearer\s+/, '');
 
-    // Verificar el token
     const decoded = await verifyJWT(token);
 
-    // Buscar el usuario por ID (decoded.sub es string)
     const user = await findUserById(decoded.sub);
 
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: 'Token no válido - Usuario no existe',
+        message: 'El token no corresponde a ningún usuario válido',
       });
     }
 
-    // Verificar si el usuario está activo
     if (!user.Status) {
       return res.status(423).json({
         success: false,
-        message: 'Cuenta desactivada. Contacta al administrador.',
+        message: 'La cuenta se encuentra inactiva. Comunícate con soporte.',
       });
     }
 
-    // Agregar el usuario al request
     req.user = user;
     req.userId = user.Id.toString();
 
     next();
   } catch (error) {
-    console.error('Error validating JWT:', error);
+    console.error('JWT validation error:', error);
 
-    let message = 'Error al verificar el token';
+    let message = 'No fue posible validar la sesión';
 
     if (error.name === 'TokenExpiredError') {
-      message = 'Token expirado';
+      message = 'La sesión ha caducado';
     } else if (error.name === 'JsonWebTokenError') {
-      message = 'Token inválido';
+      message = 'El token proporcionado no es válido';
     }
 
     return res.status(401).json({
